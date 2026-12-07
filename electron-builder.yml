@@ -1,0 +1,27 @@
+appId: app.agentrouter.desktop
+productName: Agent Router
+copyright: Copyright © 2026
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - src/renderer/out/**/*
+  - package.json
+asar: true
+extraMetadata:
+  main: dist/main/index.js
+linux:
+  target:
+    - AppImage
+  category: Development
+mac:
+  target:
+    - dmg
+  category: public.app-category.developer-tools
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

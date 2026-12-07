@@ -1,0 +1,6 @@
+export const APP_NAME = 'agent-router'
+export const APP_VERSION = '0.1.0'
+export const APP_PROTOCOL = 'app'
+export const APP_HOST = 'local'
+export const DEV_SERVER_URL = 'http://127.0.0.1:3210'
+export const DB_FILENAME = 'agent-router.sqlite'

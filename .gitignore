@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-tests/
+release/
+src/renderer/.next/
+src/renderer/out/
+src/renderer/next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

@@ -1,0 +1,50 @@
+{
+  "name": "agent-router",
+  "version": "0.1.0",
+  "private": true,
+  "description": "跨平台桌面 AI Agent 路由与会话管理",
+  "main": "dist/main/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n renderer,electron -c cyan,magenta \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "next dev src/renderer -p 3210",
+    "dev:electron": "wait-on tcp:127.0.0.1:3210 && npm run build:electron && cross-env AGENT_ROUTER_MODE=dev electron .",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "next build src/renderer",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p src/renderer/tsconfig.json --noEmit",
+    "build": "npm run typecheck && npm run build:electron && npm run build:renderer",
+    "start": "npm run build && cross-env AGENT_ROUTER_MODE=prod electron .",
+    "test": "node scripts/run-unit-tests.mjs",
+    "test:ipc": "npm run build && node scripts/run-ipc-test.mjs"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0",
+    "zod": "^4.1.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "concurrently": "^9.2.0",
+    "cross-env": "^10.0.0",
+    "drizzle-kit": "^0.31.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.8",
+    "next": "^16.0.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.11",
+    "typescript": "~5.9.3",
+    "wait-on": "^8.0.3"
+  }
+}
